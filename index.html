@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alya Shaposhnikov — Portfolio</title>
+<meta name="description" content="Design · Engineering · Product. Portfolio of Alya Shaposhnikov, University of Washington.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#e9e6e1;--paper:#fbfaf7;--ink:#141414;--muted:#77726b;--line:#dcd7cf;
+  --accent:#5a4fd6;--img:#d9d5ce;--img2:#cfcac2;--dark:#121212;--darkink:#f4f1ec;--note:#ffe45c;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#9b8cff;--desk:#0d0d0d;--paper:#1a1a19;--ink:#f1eee9;--muted:#9b968e;--line:#2f2e2c;--img:#2a2927;--img2:#33322f}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+/* ---------- landscape sheets ---------- */
+.page{position:relative;width:min(100vw - 48px,1440px);aspect-ratio:16/9;margin:24px auto;background:var(--paper);
+  border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 40px rgba(0,0,0,.08);overflow:hidden;scroll-snap-align:center;
+  padding:4.2% 4.6%;display:grid}
+.page.dark{background:var(--dark);color:var(--darkink)}
+/* full-screen scrolling website (overrides the sheet look) */
+.page{width:100%;min-height:100vh;aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none;padding:max(84px,9vh) 5vw max(64px,8vh);scroll-snap-align:start}
+.page + .page:not(.dark){border-top:1px solid var(--line)}
+.folio{left:5vw;right:5vw;bottom:max(22px,3vh)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:8;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;
+  mix-blend-mode:difference;color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.topbar a{color:#fff;text-decoration:none;margin-left:26px}
+.topbar b{font-family:"Instrument Serif",serif;font-size:20px;letter-spacing:0;text-transform:none;font-weight:400}
+/* Spot ownership map */
+.own{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:auto}
+.own div{background:var(--paper);padding:16px 16px 18px;min-height:118px;display:flex;flex-direction:column;gap:6px}
+.own i{font-style:normal;font-family:"Instrument Serif",serif;font-size:26px;color:var(--accent);line-height:1}
+.own b{font-size:14px;font-weight:600}
+.own span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.path{display:flex;align-items:center;gap:14px;font-family:"Instrument Serif",serif;font-size:clamp(22px,2.4vw,38px);flex-wrap:wrap}
+.path em{font-style:italic;color:var(--accent)}
+.path .ar{color:var(--muted);font-size:.8em}
+.folio{position:absolute;left:4.6%;right:4.6%;bottom:3.2%;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dark .folio{color:#8b867f}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1,h2,h3{margin:0;font-weight:400}
+.big{font-family:"Instrument Serif",serif;font-size:clamp(46px,8.4vw,132px);line-height:.9;letter-spacing:-.01em}
+.h{font-family:"Instrument Serif",serif;font-size:clamp(30px,4.2vw,66px);line-height:.98;letter-spacing:-.005em}
+.h em,.big em{font-style:italic;color:var(--accent)}
+.lead{font-size:clamp(14px,1.35vw,20px);line-height:1.45;max-width:30em;color:var(--muted)}
+.dark .lead{color:#b9b3aa}
+.cap{font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:repeat(4,auto);gap:4px 36px;font-size:13px;margin-top:auto}
+.facts b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.num{font-family:"Instrument Serif",serif;font-size:clamp(54px,7vw,110px);line-height:.85;color:var(--accent)}
+
+/* image placeholders */
+.img{background:var(--img);border-radius:3px;position:relative;display:flex;align-items:flex-end;padding:12px;min-height:0;overflow:hidden}
+.img:nth-child(even){background:var(--img2)}
+.img span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--paper);padding:3px 8px;border-radius:2px}
+.dark .img{background:#262524}.dark .img span{background:#121212;color:#8b867f}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* to-do sticky notes (toggle with the button, hidden in print) */
+.note{position:absolute;z-index:3;background:var(--note);color:#1a1a1a;font-size:12px;line-height:1.35;padding:9px 11px;width:230px;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);transform:rotate(-1.2deg);border-radius:2px}
+.note::before{content:"TO DO — ";font-weight:700}
+body.clean .note{display:none}
+#tog{position:fixed;right:18px;bottom:18px;z-index:9;border:0;border-radius:999px;padding:10px 16px;background:var(--ink);color:var(--paper);font:600 13px "Inter Tight",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+
+/* layouts */
+.cover{grid-template-rows:auto 1fr auto}
+.split{grid-template-columns:34% 1fr;gap:4.5%}
+.split.r{grid-template-columns:1fr 34%}
+.stack{display:flex;flex-direction:column;gap:18px;padding-bottom:28px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;min-height:0}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;align-items:end;min-height:0;padding-bottom:30px}
+.phones .img{aspect-ratio:9/19.5;border-radius:26px}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.strip .img{aspect-ratio:3/4}
+.strip .v{font-family:"Instrument Serif",serif;font-size:28px;color:var(--accent);margin-top:6px}
+.idx a{display:grid;grid-template-columns:90px 1fr auto;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.idx a:hover .t{color:var(--accent)}
+.idx .n{font-family:"Instrument Serif",serif;font-size:34px;color:var(--muted)}
+.idx .t{font-family:"Instrument Serif",serif;font-size:clamp(30px,3.6vw,56px);line-height:1;transition:color .15s}
+.idx .d{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;min-height:0}
+.ba .arrow{font-family:"Instrument Serif",serif;font-size:60px;color:var(--accent)}
+.ba .img{aspect-ratio:9/19.5;border-radius:26px;height:100%;max-height:72%;margin:auto}
+a{color:var(--accent)}
+
+/* small screens: sheets stack and grow */
+@media screen and (max-width:820px){
+  .topbar nav{display:none}
+  .own{grid-template-columns:1fr 1fr}
+  .own div[style]{grid-column:span 2}
+  .page{aspect-ratio:auto;min-height:auto;width:calc(100vw - 24px);margin:12px auto;padding:28px 20px 56px}
+  .split,.split.r,.g2,.ba{grid-template-columns:1fr}
+  .g3,.phones{grid-template-columns:1fr 1fr 1fr}
+  .strip{grid-template-columns:repeat(3,1fr)}
+  .facts{grid-template-columns:1fr 1fr}
+  .img{min-height:160px}
+  .note{position:relative;inset:auto!important;width:auto;margin:10px 0;transform:none}
+  .ba .arrow{display:none}
+}
+/* print/PDF: one sheet per landscape page */
+@media print{
+  @page{size:13.333in 7.5in;margin:0}
+  body{background:none}
+  .page{width:100%;height:100vh;aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none;break-after:page}
+  .note,#tog,.topbar{display:none!important}
+  .page{padding:4vh 4vw 7vh;min-height:0;scroll-snap-align:none}
+  .own div{min-height:0;padding:10px 12px}
+}
+
+/* real images */
+figure{margin:0;min-height:0;min-width:0}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+.dark figcaption{color:#8b867f}
+.own .sum{grid-column:span 2;justify-content:center}
+.own .sum b{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(22px,2.2vw,34px);line-height:1.1}
+.own .sum em{color:var(--accent)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;align-items:center}
+.shots img{width:100%;height:auto;max-height:76vh;object-fit:contain;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
+.shots .up{transform:translateY(-6%)}
+.shots.row{max-width:900px;margin:0 auto;width:100%}
+.shots.row img{max-height:62vh}
+.shots.row figcaption{text-align:center}
+.ba{grid-template-columns:1fr auto 1fr}
+.ba figure{text-align:center}
+.ba img{max-height:76vh;width:auto;max-width:100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}
+.panel{display:flex;flex-direction:column;min-height:0}
+.panel img{flex:1;min-height:0;width:100%;height:100%;object-fit:contain;background:#1f2430;border-radius:4px;padding:6px}
+.panel.light img{background:#fff}
+.statement{font-family:"Instrument Serif",serif;font-size:clamp(22px,2.4vw,38px);line-height:1.15;max-width:28em;margin:0}
+.statement em{font-style:italic;color:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:min(34vh,330px);gap:14px;padding-bottom:34px}
+.gallery figure{display:flex;flex-direction:column}
+.gallery .w2{grid-column:span 2}
+.gallery img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:3px}
+@media screen and (max-width:820px){.shots .up{transform:none}.gallery{grid-template-columns:1fr 1fr}.ba{grid-template-columns:1fr 1fr}.ba .arrow{display:none}}
+
+/* phone framing + consistent image panels */
+.shots img{border-radius:7% / 3.3%}
+.ba img.phone{border:clamp(6px,.55vw,10px) solid #0e0e0e;border-radius:15% / 7%;background:#0e0e0e;filter:drop-shadow(0 22px 34px rgba(0,0,0,.22))}
+.panel img{background:#30333e;padding:0;border-radius:6px}
+.panel.light img{background:#fff;padding:8px}
+.panel.photo img{object-fit:cover}
+.step{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:10.5px;margin-right:6px;font-weight:600}
+
+/* solid header so nothing overlaps the name */
+.topbar{mix-blend-mode:normal;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line);height:56px;padding:0 5vw}
+.topbar a{color:var(--ink)}
+.topbar a:hover{color:var(--accent)}
+html{scroll-padding-top:56px}
+.page{padding-top:max(96px,11vh)}
+</style>
+</head>
+<body>
+<header class="topbar"><b>Alya Shaposhnikov</b><nav><a href="#spot">Spot</a><a href="#flow">Flow</a><a href="#oneway">One way</a><a href="#sketch">Studio</a><a href="#contact">Contact</a></nav></header>
+
+<!-- 00 COVER -->
+<section class="page dark cover">
+  <div style="display:flex;justify-content:space-between"><span class="kicker">Portfolio — 2026</span><span class="kicker" style="color:#8b867f">Seattle, WA</span></div>
+  <div style="align-self:center">
+    <h1 class="big">Alya<br>Shaposhnikov</h1>
+    <p class="lead" style="margin-top:28px">Design &nbsp;·&nbsp; Engineering &nbsp;·&nbsp; Product<br>I make things, test them on real people and real fluids, and make them better.</p>
+  </div>
+  <div class="facts" style="grid-template-columns:repeat(3,auto);justify-content:start"><div><b>Studying</b>Mechanical Engineering, UW</div><div><b>Looking for</b>Summer 2027 internships</div><div><b>Contact</b>alexartyom@gmail.com</div></div>
+</section>
+
+<!-- 01 INDEX -->
+<section class="page split">
+  <div class="stack"><span class="kicker">Contents</span><h2 class="h">Four projects.<br><em>One habit:</em><br>make it, then make it better.</h2></div>
+  <nav class="idx" style="align-self:center">
+    <a href="#spot"><span class="n">01</span><span class="t">Spot</span><span class="d">Product · UX/UI</span></a>
+    <a href="#flow"><span class="n">02</span><span class="t">Flow, by design</span><span class="d">CAD · Fabrication</span></a>
+    <a href="#oneway"><span class="n">03</span><span class="t">One way, slowly</span><span class="d">Independent R&amp;D</span></a>
+    <a href="#sketch"><span class="n">04</span><span class="t">Studio</span><span class="d">Art</span></a>
+  </nav>
+  <div class="folio"><span>Alya Shaposhnikov</span><span>Contents</span></div>
+</section>
+
+<!-- ===================== 01 SPOT ===================== -->
+<section class="page dark split" id="spot">
+  <div class="stack" style="justify-content:center">
+    <span class="kicker">01 — Spot</span>
+    <h2 class="big" style="font-size:clamp(64px,9vw,150px)">Spot</h2>
+    <p class="path"><span>An idea I had</span><span class="ar">→</span><em>an app in real hands.</em></p>
+    <p class="lead">A social map for college students. See where your friends are, save the places you love, and alert each other about what's happening on campus. Spot started as my idea, and I led it from a blank page to a working beta, now on its way to the App Store.</p>
+    <div class="facts" style="grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:10px">
+      <div><b>Role</b>Founder of the idea · Head of Product</div><div><b>Team</b>3 co-founders</div>
+      <div><b>Led</b>Development &amp; design process</div><div><b>Status</b>TestFlight beta → App Store</div>
+    </div>
+  </div>
+  <div class="shots">
+    <figure><img src="images/web/spot-friends-map.png" alt="Spot Friends Map screen"></figure>
+    <figure class="up"><img src="images/web/spot-safety-map.png" alt="Spot Safety Map screen"></figure>
+    <figure><img src="images/web/spot-my-map.png" alt="Spot My Map screen"></figure>
+  </div>
+  <div class="folio"><span>01 Spot</span><span>Idea → Product</span></div>
+</section>
+
+<section class="page" style="grid-template-rows:auto auto auto auto;gap:34px">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap">
+    <div><span class="kicker">The whole product</span><h2 class="h" style="margin-top:10px">I mapped out <em>everything.</em></h2></div>
+    <p class="lead" style="max-width:26em">Not just the screens. How the app works, who it's for, how it reaches them and how it protects their data. Every piece had to fit before we built it.</p>
+  </div>
+  <div class="own">
+    <div><i>01</i><b>The idea</b><span>The problem I noticed and the concept that grew into Spot.</span></div>
+    <div><i>02</i><b>Audience research</b><span>Who needs Spot, when and why.</span></div>
+    <div><i>03</i><b>Competitor analysis</b><span>What exists, where it falls short, where Spot fits.</span></div>
+    <div><i>04</i><b>App logistics</b><span>How it works end to end: user flows, feature logic, edge cases.</span></div>
+    <div><i>05</i><b>UX / UI design</b><span>Every screen, UI element and animation, designed in Figma.</span></div>
+    <div><i>06</i><b>Look &amp; feel</b><span>Visual assets and motion drawn in Procreate.</span></div>
+    <div><i>07</i><b>Front-end code</b><span>Built the UI and messaging features myself.</span></div>
+    <div><i>08</i><b>Privacy &amp; policy</b><span>Wrote the privacy policy and terms of service, a must for an app that shares location.</span></div>
+    <div><i>09</i><b>Beta testing</b><span>10-tester TestFlight beta, then iterated on the feedback.</span></div>
+    <div><i>10</i><b>Marketing &amp; launch</b><span>Go-to-market strategy, brand content and campus events.</span></div>
+    <div class="sum"><b>Idea → research → logic → design → code → policy → test → <em>launch.</em></b></div>
+  </div>
+  <div class="shots row">
+    <figure><img src="images/web/spot-chat.png" alt="Spot chat screen"><figcaption>Chat</figcaption></figure>
+    <figure><img src="images/web/spot-customize.png" alt="Customize your Mimi avatar"><figcaption>Customize your Mimi</figcaption></figure>
+    <figure><img src="images/web/spot-profile.png" alt="Spot profile feed"><figcaption>Profile feed</figcaption></figure>
+  </div>
+  <p class="cap" style="text-align:center;margin:-14px 0 34px">Launch screenshots I designed: one feature per card, in Spot's own visual language.</p>
+  <div class="folio"><span>01 Spot</span><span>Process</span></div>
+</section>
+
+<section class="page split">
+  <div class="stack" style="justify-content:center">
+    <span class="kicker">Iterate</span>
+    <h2 class="h">Same map.<br><em>New personality.</em></h2>
+    <p class="lead">Version one was a standard map with generic pins. Shaped in part by tester feedback, version two became a custom 3D campus map where friends show up as their own Mimi avatars.</p>
+    <div class="facts" style="grid-template-columns:auto auto;gap:14px 36px"><div><b>Beta</b>10 testers on TestFlight</div><div><b>Tools</b>Figma · Procreate · code</div></div>
+  </div>
+  <div class="ba">
+    <figure><img class="phone" src="images/web/spot-map-before.png" alt="Spot map, first version"><figcaption>Before</figcaption></figure>
+    <div class="arrow">→</div>
+    <figure><img class="phone" src="images/web/spot-map-after.png" alt="Spot map, redesigned"><figcaption>After</figcaption></figure>
+  </div>
+  <div class="folio"><span>01 Spot</span><span>Iterate</span></div>
+</section>
+
+<!-- ===================== 02 FLOW ===================== -->
+<section class="page dark split" id="flow">
+  <div class="stack" style="justify-content:center">
+    <span class="kicker">02 — Flow, by design</span>
+    <h2 class="big" style="font-size:clamp(50px,7vw,116px)">Flow,<br><em>by design</em></h2>
+    <p class="lead">Microfluidic devices for fluid-flow research. I design them in CAD, fabricate them by hand and test them in the lab.</p>
+    <div class="facts" style="grid-template-columns:1fr 1fr;gap:14px 24px">
+      <div><b>Where</b>BCME Lab, UW Chemistry</div><div><b>Role</b>Undergraduate researcher</div>
+      <div><b>Tools</b>Fusion · SLA · Datron CNC</div><div><b>Since</b>Oct 2025</div>
+    </div>
+  </div>
+  <figure class="panel light" style="padding-bottom:34px;max-width:620px;justify-self:center;width:100%"><img src="images/web/tv-final.png" alt="Trigger-valve device and co-flow schematic"><figcaption>Trigger-valve device (A) and the parallel co-flows it creates (B). Figure from our bioRxiv preprint.</figcaption></figure>
+  <div class="folio"><span>02 Flow, by design</span><span>Engineering</span></div>
+</section>
+
+<section class="page" style="grid-template-rows:auto minmax(300px,1fr) auto;gap:30px">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap">
+    <div><span class="kicker">Make</span><h2 class="h" style="margin-top:10px">File. Toolpath. <em>Part.</em></h2></div>
+    <p class="lead" style="max-width:26em">I take each device from start to finish: design it in Autodesk Fusion, program the CNC toolpaths, mill it on a Datron or print it on an SLA printer, test it, then improve it. About six rounds per device.</p>
+  </div>
+  <div class="g3">
+    <figure class="panel"><img src="images/web/tv-cad.png" alt="Trigger-valve device CAD model"><figcaption><b class="step">1</b> File: the device modeled in Fusion</figcaption></figure>
+    <figure class="panel"><img src="images/web/tv-cam.png" alt="CNC toolpaths for the device"><figcaption><b class="step">2</b> Toolpath: CNC paths set up for milling</figcaption></figure>
+    <figure class="panel photo"><img src="images/web/mill.jpg" alt="Devices being milled on the Datron CNC"><figcaption><b class="step">3</b> Part: milling on the Datron</figcaption></figure>
+  </div>
+  <p class="statement" style="margin-bottom:34px">Design → CAM → mill / print → test → <em>improve.</em> Each round I tune the design and the printing parameters, so fabrication gets more efficient and every test more reliable.</p>
+  <div class="folio"><span>02 Flow, by design</span><span>Fabrication</span></div>
+</section>
+
+<section class="page split r">
+  <div style="display:grid;grid-template-rows:minmax(260px,1fr) auto;gap:14px;padding-bottom:34px">
+    <figure class="panel light"><img src="images/web/orientation.png" alt="SLA print orientations and resulting channel floors"><figcaption>Printing the same channel at 0°, 15°, 45° and 90° changes the floor it leaves behind.</figcaption></figure>
+    <figure class="panel light"><img src="images/web/contact-angle.png" alt="Contact-angle measurement" style="max-height:120px"><figcaption>Contact-angle goniometry: a glycerol–water droplet on a 0° printed surface.</figcaption></figure>
+  </div>
+  <div class="stack" style="justify-content:center">
+    <span class="kicker">Test</span>
+    <h2 class="h">Same part. <em>Different angle.</em> Different flow.</h2>
+    <p class="lead">How print orientation changes surface roughness and flow, measured with profilometry and contact-angle goniometry.</p>
+  </div>
+  <div class="folio"><span>02 Flow, by design</span><span>Characterization</span></div>
+</section>
+
+<section class="page dark" style="align-content:center;justify-items:start">
+  <span class="kicker">Published</span>
+  <h2 class="h" style="max-width:17em;margin:16px 0 22px">“Modeling and validation of parallel co-flows layer widths of viscous liquids in open-capillary trigger valve systems.”</h2>
+  <p class="lead">Co-author, 4th of 14. <span style="color:#8b867f">bioRxiv, 2026.</span> <a href="https://www.biorxiv.org/content/10.64898/2026.06.25.734354v1" target="_blank">Read the preprint ↗</a></p>
+  <div class="folio"><span>02 Flow, by design</span><span>Publication</span></div>
+</section>
+
+<!-- ===================== 03 ONE WAY ===================== -->
+<section class="page split" id="oneway">
+  <div class="stack" style="justify-content:center">
+    <span class="kicker">03 — In progress</span>
+    <h2 class="big" style="font-size:clamp(50px,7vw,116px)">One way,<br><em>slowly.</em></h2>
+    <p class="lead">A wicking device where liquid moves fast in one direction and slow in the other. My own project. The first prototype was too small for the effect to show, so I scaled it up and kept iterating on dimensions to control the speed each way.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(220px,1fr) minmax(180px,1fr);gap:14px;padding-bottom:34px">
+    <figure class="panel" style="grid-column:span 2"><img src="images/web/wick-v2.png" alt="Two-way wicking device version 2 CAD"><figcaption>v2: scaled up until the direction-dependent flow effect appeared</figcaption></figure>
+    <figure class="panel"><img src="images/web/wick-v1.png" alt="Two-way wicking device version 1 toolpaths"><figcaption>v1: the first test device was too small to show the effect</figcaption></figure>
+    <figure class="panel"><img src="images/web/wick-easy.png" alt="Control device for the easy direction"><figcaption>Control device: the easy direction</figcaption></figure>
+  </div>
+  <div class="folio"><span>03 One way, slowly</span><span>Independent R&amp;D</span></div>
+</section>
+
+<!-- ===================== 04 STUDIO ===================== -->
+<section class="page" id="sketch" style="grid-template-rows:auto 1fr;gap:28px">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap">
+    <div><span class="kicker">04 — Studio</span><h2 class="h" style="margin-top:10px">Where the <em>eye</em> comes from.</h2></div>
+    <p class="lead" style="max-width:26em">Painting, mixed media and sculpture. Art has been part of my life since I was a kid.</p>
+  </div>
+  <div class="gallery">
+    <figure class="w2"><img src="images/web/art-descending-humanity.jpg" alt="Descending Humanity"><figcaption>Descending Humanity</figcaption></figure>
+    <figure><img src="images/web/art-eternal-love.jpg" alt="Eternal Love"><figcaption>Eternal Love</figcaption></figure>
+    <figure><img src="images/web/art-help.jpg" alt="Help"><figcaption>Help</figcaption></figure>
+    <figure><img src="images/web/art-untitled-1.jpg" alt="Blind Vision"><figcaption>Blind Vision</figcaption></figure>
+    <figure class="w2"><img src="images/web/art-trapped.jpg" alt="Trapped"><figcaption>Trapped</figcaption></figure>
+    <figure><img src="images/web/art-sculpture.jpg" alt="Dark Matter"><figcaption>Dark Matter</figcaption></figure>
+  </div>
+  <div class="folio"><span>04 Studio</span><span>Art</span></div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="page dark" id="contact" style="align-content:center">
+  <div class="stack" style="justify-content:center">
+    <span class="kicker">Hello</span>
+    <h2 class="big" style="font-size:clamp(48px,6.4vw,104px)">Let's build<br><em>something.</em></h2>
+    <p class="lead">Mechanical engineering at the University of Washington. Open to Summer 2027 internships in product design, mechanical and manufacturing engineering, and UX.</p>
+    <p style="font-size:clamp(15px,1.4vw,20px);line-height:1.9">
+      <a href="mailto:alexartyom@gmail.com">alexartyom@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/alexandra-shaposhnikov" target="_blank">LinkedIn ↗</a> &nbsp;·&nbsp; <a href="resume.pdf" target="_blank">Resume ↗</a>
+    </p>
+  </div>
+  <div class="folio"><span>Alya Shaposhnikov</span><span>© 2026</span></div>
+</section>
+
+</body>
+</html>
